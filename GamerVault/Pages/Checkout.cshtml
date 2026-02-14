@@ -1,0 +1,127 @@
+﻿@page
+@model GamerVault.Pages.CheckoutModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Checkout";
+}
+
+<div id="preloder">
+    <div class="loader"></div>
+</div>
+
+<section class="about-hero d-flex align-items-center">
+    <div class="container text-center">
+        <h1 class="neon-title">Checkout</h1>
+        <p class="neon-subtitle">
+            Complete your order below.
+        </p>
+    </div>
+</section>
+
+<!-- Checkout Content -->
+
+    <div class="container">
+
+        <div class="glass-box about-card mx-auto">
+
+            <h3 class="highlight-text mb-4 text-center">
+                Delivery Details
+            </h3>
+
+            <form method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Order.CustomerName" class="form-label page-text">Full Name</label>
+                        <input asp-for="Order.CustomerName" class="form-control" required />
+                        <span asp-validation-for="Order.CustomerName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Order.CustomerEmail" class="form-label page-text">Email</label>
+                        <input asp-for="Order.CustomerEmail" type="email" class="form-control" required />
+                        <span asp-validation-for="Order.CustomerEmail" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Order.ShippingAddress" class="form-label page-text">Shipping Address</label>
+                        <input asp-for="Order.ShippingAddress" class="form-control" required />
+                        <span asp-validation-for="Order.ShippingAddress" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Order.PhoneNumber" class="form-label page-text">Phone Number</label>
+                        <input asp-for="Order.PhoneNumber" type="tel" class="form-control" />
+                        <span asp-validation-for="Order.PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr class="card-divider" />
+
+                <h3 class="highlight-text mt-4 mb-3">
+                    Cart Summary
+                </h3>
+
+                @if (Model.CartItems != null && Model.CartItems.Count > 0)
+                {
+                    <div class="table-responsive">
+                        <table class="table table-dark table-bordered align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var item in Model.CartItems)
+                                {
+                                    <tr>
+                                        <td>@item.ProductName</td>
+
+                                        <td>
+                                            @item.Price.ToString("C", new System.Globalization.CultureInfo("en-ZA"))
+                                        </td>
+
+                                        <td>@item.Quantity</td>
+
+                                        <td>
+                                        @(item.Price * item.Quantity)
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="page-text text-muted">Your cart is empty.</p>
+                }
+
+                <div class="text-end mt-4">
+                    <button type="submit" class="site-btn">
+                        Place Order
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <br />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

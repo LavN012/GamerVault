@@ -1,0 +1,89 @@
+﻿@page
+@model GamerVault.Pages.RegisterModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Gamers Vault - Gaming Store";
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+    <style>
+        body {
+            padding-top: 120px;
+        }
+
+        .register-section {
+            margin: 50px;
+            padding: 40px 0;
+            min-height: 80vh;
+        }
+
+
+    </style>
+
+    <!-- Register Section -->
+    <section class="container d-flex align-items-center justify-content-center register-section">
+        <div class="glass-box">
+            <div class="text-center mb-4">
+            <img src="~/images/logo4.png" alt="logo" class="img-fluid" style="height: 150px;" />
+                <h2 class="mt-3">Create Account</h2>
+                <p class="small_text">Fill in your details to register</p>
+            </div>
+
+            <form method="post" class="needs-validation" novalidate>
+
+                <!-- Email -->
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" placeholder="Email" required />
+                    <label asp-for="Input.Email">Email address</label>
+                    <span asp-validation-for="Input.Email" class="text-danger small_text"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="form-floating position-relative mb-3">
+                    <input asp-for="Input.Password" class="form-control" type="password" placeholder="Password" required />
+                    <label asp-for="Input.Password">Password</label>
+                    <i class="fa fa-eye position-absolute eye-icon" id="togglePassword1"></i>
+                    <span asp-validation-for="Input.Password" class="text-danger small_text"></span>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-floating position-relative mb-3">
+                    <input asp-for="Input.ConfirmPassword" class="form-control" type="password" placeholder="Confirm Password" required />
+                    <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                    <i class="fa fa-eye position-absolute eye-icon" id="togglePassword2"></i>
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small_text"></span>
+                </div>
+
+            <button type="submit" class="btn btn-primary w-100 submit-btn">
+                <span class="btn-text">Register</span>
+                <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+            </button>
+
+                <p class="text-center mt-4 small_text">
+                    Already have an account? <a href="/Login">Login here</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+
+    <script>
+        document.getElementById('togglePassword1').addEventListener('click', function () {
+            const pwd = document.querySelector('[name="Input.Password"]');
+            pwd.type = pwd.type === 'password' ? 'text' : 'password';
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        document.getElementById('togglePassword2').addEventListener('click', function () {
+            const pwd = document.querySelector('[name="Input.ConfirmPassword"]');
+            pwd.type = pwd.type === 'password' ? 'text' : 'password';
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+
+    <partial name="_ValidationScriptsPartial" />
+
+

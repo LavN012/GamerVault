@@ -1,0 +1,64 @@
+﻿@page
+@model GamerVault.Pages.ProfileModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "My Profile";
+}
+
+<section class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">My Profile</h4>
+                </div>
+                <div class="card-body bg-light">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label asp-for="CurrentUser.Email" class="form-label fw-bold">Email</label>
+                            <input asp-for="CurrentUser.Email" class="form-control" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CurrentUser.FirstName" class="form-label fw-bold">First Name</label>
+                            <input asp-for="CurrentUser.FirstName" class="form-control" placeholder="Enter your first name" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CurrentUser.LastName" class="form-label fw-bold">Last Name</label>
+                            <input asp-for="CurrentUser.LastName" class="form-control" placeholder="Enter your last name" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CurrentUser.Address" class="form-label fw-bold">Address</label>
+                            <input asp-for="CurrentUser.Address" class="form-control" placeholder="Enter your address" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CurrentUser.PhoneNumber" class="form-label fw-bold">Contact Number</label>
+                            <input asp-for="CurrentUser.PhoneNumber" class="form-control" placeholder="Enter your contact number" />
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">Save Changes</button>
+                        </div>
+                        <div class="d-grid mt-4">
+                        <button type="button"
+                                    class="btn btn-outline-dark btn-lg"
+                                onclick="history.back();">
+                            ← Go Back
+                        </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

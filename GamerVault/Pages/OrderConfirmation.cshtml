@@ -1,0 +1,144 @@
+﻿@page "{id:int}"
+@model GamerVault.Pages.OrderConfirmationModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<section class="about-hero d-flex align-items-center">
+    <div class="container text-center">
+
+        <h2 class="neon-title">Order Submitted - EFT Required</h2>
+        <p class="page-text">
+            Your order has been successfully placed. 
+            Please complete payment using the details below to finalize and process your order.
+        </p>
+
+    </div>
+</section>
+
+<!-- Order Confirmation Content -->
+
+    <div class="container">
+
+        <div class="glass-box about-card mx-auto">
+
+            <!-- Order Summary -->
+            <h3 class="highlight-text mb-3">Order Summary</h3>
+
+            <p class="page-text">
+                <strong>Order Number:</strong>
+                #@Model.Order.Id
+            </p>
+
+            <p class="page-text">
+                <strong>Order Date:</strong>
+                @Model.Order.OrderDate.ToString("MMMM dd, yyyy")
+            </p>
+
+            <div class="table-responsive mb-4">
+
+                <table class="table table-dark table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.Order.Items)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+
+                                <td>
+                                    @item.Price.ToString("C", new System.Globalization.CultureInfo("en-ZA"))
+                                </td>
+
+                                <td>@item.Quantity</td>
+
+                                <td>
+                                    @(item.Price* item.Quantity)
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="page-text">
+                <strong>Total:</strong>
+                <span class="highlight-text">
+                    @Model.Order.Items.Sum(i => i.Price * i.Quantity)
+                </span>
+            </p>
+
+            <hr class="card-divider" />
+
+            <!-- Customer Details -->
+            <h3 class="highlight-text mb-3">Customer Details</h3>
+
+            <p class="page-text">
+                <strong>Name:</strong>
+                @Model.Order.CustomerName
+            </p>
+
+            <p class="page-text">
+                <strong>Email:</strong>
+                @Model.Order.CustomerEmail
+            </p>
+
+            <p class="page-text">
+                <strong>Shipping Address:</strong>
+                @Model.Order.ShippingAddress
+            </p>
+
+            <hr class="card-divider" />
+
+            <!-- Payment Instructions -->
+            <h3 class="highlight-text mb-3">Payment Instructions</h3>
+
+            <p class="page-text">
+                Please complete your order by making payment via EFT using the details below:
+            </p>
+
+            <p class="page-text">
+                <strong>Bank Name:</strong> Quantum Bank
+            </p>
+
+            <p class="page-text">
+                <strong>Account Holder:</strong> GamerVaultPty
+            </p>
+
+            <p class="page-text">
+                <strong>Account Number:</strong> 1012345677
+            </p>
+
+            <p class="page-text">
+                <strong>Reference:</strong>
+                <span class="highlight-text">Order #@Model.Order.Id</span>
+            </p>
+
+            <p class="page-text">
+                Send proof of payment to:
+                <span class="highlight-text">payments@gamervault.com</span>
+            </p>
+
+        <p class="page-text highlight-text mt-3">
+            ⚠️ Please Note: Orders are processed only after payment has been received and verified.
+            If payment is not received within <strong>3 business days</strong>, the order will be automatically cancelled.
+        </p>
+
+
+        </div>
+
+    </div>
+
+<br />

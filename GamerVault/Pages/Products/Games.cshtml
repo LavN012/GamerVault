@@ -1,0 +1,54 @@
+﻿@page
+@model GamerVault.Pages.Products.GamesModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Gamers Vault - Gaming Store";
+}
+
+    <!-- Main content -->
+
+<section class="about-hero d-flex align-items-center">
+    <div class="container text-center">
+        <h1 class="neon-title">Games</h1>
+        <p class="neon-subtitle">
+            Play. Collect. Conquer.
+        </p>
+    </div>
+</section>
+
+        @if (Model.Games == null || !Model.Games.Any())
+        {
+            <p>No games available at the moment.</p>
+        }
+        else
+        {
+
+        <div class="row">
+            @foreach (var game in Model.Games)
+            {
+                <div class="col-sm-3 d-flex">
+                    <div class="card">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-black">@game.Name</h5>
+                            <hr class="card-divider" />
+                            <p class="card-text">@game.Description</p>
+                            <p class="card-text text-success">
+                            <strong>@game.Price.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</strong>
+
+                            </p>
+
+                            <form method="post" asp-page-handler="AddToCart">
+                                <input type="hidden" name="productId" value="@game.Id" />
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-cart-plus"> Add to Cart</i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        }
+
+

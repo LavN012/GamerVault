@@ -1,0 +1,144 @@
+﻿@page
+@model GamerVault.Pages.CartModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Shopping Cart";
+    var cartItems = Model.CartItems ?? new List<GamerVault.Utilities.CartHelper.CartItemViewModel>();
+    var total = cartItems.Sum(item => item.Price * item.Quantity);
+}
+
+<style>
+    .table {
+        color: #fff;
+    }
+</style>
+
+<section class="about-hero d-flex align-items-center">
+    <div class="container text-center">
+        <h1 class="neon-title">Shopping Cart</h1>
+        <p class="neon-subtitle">
+            Review your items before checkout.
+        </p>
+    </div>
+</section>
+
+<!-- Cart Section -->
+
+    <div class="container">
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-dark text-white p-2 rounded">
+                <li class="breadcrumb-item">
+                    <a href="@Url.Page("/Index")" class="text-white">Home</a>
+                </li>
+                <li class="breadcrumb-item active text-light" aria-current="page">
+                    Shopping Cart
+                </li>
+            </ol>
+        </nav>
+
+        @if (!cartItems.Any())
+        {
+            <div class="alert alert-info">Your cart is currently empty.</div>
+
+            <a href="@Url.Page("/Products/Games")" class="btn btn-primary">
+                Continue Shopping
+            </a>
+        }
+        else
+        {
+            <table class="table table-bordered table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in cartItems)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+
+                            <td>@item.Price.ToString("C")</td>
+
+                            <td>
+                                <form method="post"
+                                      asp-page-handler="UpdateQuantity"
+                                      class="form-inline">
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@item.ProductId" />
+
+                                    <input type="number"
+                                           name="quantity"
+                                           value="@item.Quantity"
+                                           min="1"
+                                           class="form-control form-control-sm d-inline-block"
+                                           style="width: 60px;" />
+                                </form>
+                            </td>
+
+                            <td>
+                                @(item.Price* item.Quantity)
+                            </td>
+
+                            <td>
+                                <form method="post"
+                                      asp-page-handler="Remove"
+                                      asp-route-productId="@item.ProductId"
+                                      class="d-inline">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                        <i class="fa fa-trash"></i> Remove
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-right">
+                            <strong>Total:</strong>
+                        </td>
+                        <td>
+                            <strong>@total.ToString("C")</strong>
+                        </td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <a href="@Url.Page("/Checkout")"
+               class="btn btn-success">
+                Proceed to Checkout
+            </a>
+
+            <a href="@Url.Page("/Products/Games")"
+               class="btn btn-secondary ml-2">
+                Continue Shopping
+            </a>
+        }
+
+    </div>
+
+    <br />
+
+<!-- Auto-Submit Quantity -->
+<script>
+    document.querySelectorAll('input[name="quantity"]').forEach(input => {
+        input.addEventListener('change', function () {
+            this.closest('form').submit();
+        });
+    });
+</script>

@@ -1,0 +1,306 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+/*body {
+  margin-bottom: 60px;
+}*/
+
+/*Homepage cards*/
+
+.card-link-wrapper {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card-link-wrapper .intro-text-box {
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        background-color: #D4C8F2; /* Optional darker background */
+    }
+
+    .card-link-wrapper:hover .intro-text-box {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.6); /* white glow */
+    }
+
+
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 0 rgba(255, 255, 255, 0.0);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(255, 255, 255, 0.0);
+    }
+}
+
+
+.card-link-wrapper .intro-text-box {
+    animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* Glassmorphism login box */
+.glass-box {
+    max-width: 500px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    color: #fff;
+}
+
+/* Form floating labels text color */
+.form-floating > .form-control {
+    background-color: transparent;
+    color: #fff;
+}
+
+    .form-floating > .form-control:focus {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #fff;
+    }
+
+.form-floating > label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Placeholder color */
+::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Eye icon */
+.eye-icon {
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Purple theme login button */
+.btn-primary {
+    background: #9b59b6; /* matches logo purple */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+    .btn-primary:hover {
+        background: #8e44ad;
+        color: #fff;
+    }
+
+
+/* Small text links */
+.small_text {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+    .small_text a {
+        color: #fff;
+        text-decoration: underline;
+    }
+
+        .small_text a:hover {
+            color: #ffd700;
+        }
+
+/* Logo */
+.glass-box img {
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+/* Button Spinner */
+
+    .btn-primary:disabled {
+        opacity: 0.85;
+        cursor: not-allowed;
+    }
+
+.submit-btn:disabled {
+    background-color: grey;
+    border-color: #0d6efd;
+    opacity: 0.85; /* optional, keep current fade */
+    cursor: not-allowed;
+    box-shadow: none; /* remove focus outline */
+}
+
+
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* About Us */
+
+.about-hero {
+    padding-top: 200px;
+    padding-bottom: 60px;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+}
+
+.neon-title {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.8), 0 0 20px rgba(255, 0, 255, 0.6);
+}
+
+.neon-subtitle {
+    color: #ccc;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.about-card {
+    max-width: 850px;
+    padding: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.info-box {
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .info-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 25px rgba(186, 85, 211, 0.35);
+    }
+
+.highlight-text {
+    color: #e3b6e8;
+    font-weight: 600;
+}
+
+/* Reusable page body text style */
+.page-text {
+    color: #e6e6e6;
+    font-size: 1.05rem; 
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+/* Optional: slightly brighter inside glass boxes */
+.glass-box .page-text {
+    color: #f2f2f2;
+}
+
+
+/* Home Page Styles */
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.intro-img {
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+
+.hero-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.hero-item .container {
+    position: relative;
+    z-index: 2;
+}
+
+.intro-text-box {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .intro-text-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(255, 0, 255, 0.25);
+    }
+
+.blog-text {
+    max-width: 600px;
+}
+
+.blog-item {
+    border-left: 3px solid rgba(255, 0, 255, 0.6);
+    padding-left: 30px;
+}
+
+.main-menu li a:hover,
+.main-menu li.active a {
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    font-size: 12px;
+    opacity: 0.6;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.site-btn {
+    border-radius: 6px;
+    padding: 14px 34px;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+    transition: all 0.25s ease;
+}
+
+    .site-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 25px rgba(255, 0, 255, 0.7);
+    }
